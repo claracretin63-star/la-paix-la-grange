@@ -1151,6 +1151,7 @@ body:not(.page-home) .page-content {
   font: inherit;
   background: rgba(0, 0, 0, 0.5);
   color: var(--text);
+  color-scheme: dark;
   outline: none;
   transition: border-color var(--duration) var(--ease-out), box-shadow var(--duration) var(--ease-out), background var(--duration) var(--ease-out);
 }
@@ -1184,6 +1185,33 @@ body:not(.page-home) .page-content {
   margin-top: 8px;
   font-size: 0.85rem;
   color: var(--muted);
+}
+
+.form-status {
+  margin: 14px 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-align: start;
+}
+
+.form-status.is-success {
+  color: var(--cream);
+  background: rgba(107, 79, 61, 0.45);
+  border: 1px solid rgba(201, 168, 130, 0.45);
+}
+
+.form-status.is-error {
+  color: var(--cream);
+  background: rgba(90, 32, 24, 0.55);
+  border: 1px solid rgba(201, 140, 120, 0.55);
+}
+
+.contact-form .btn:disabled {
+  cursor: wait;
+  opacity: 0.7;
+  transform: none;
 }
 
 .site-footer {
