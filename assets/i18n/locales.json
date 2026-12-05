@@ -14,7 +14,8 @@
     "vins": "La Paix La Grange – Vins",
     "galerie": "La Paix La Grange – Galerie",
     "contact": "La Paix La Grange – Contact",
-    "mentions": "La Paix La Grange – Mentions légales"
+    "mentions": "La Paix La Grange – Mentions légales",
+    "merci": "La Paix La Grange – Demande envoyée"
   },
   "aria": {
     "homeLogo": "Accueil La Paix La Grange",
@@ -94,6 +95,11 @@
     "phMessage": "Votre message",
     "btnSend": "Envoyer",
     "formNote": "Votre message nous est envoyé par e-mail ; nous vous répondrons dans les meilleurs délais."
+  },
+  "merci": {
+    "back": "Retour",
+    "title": "Votre demande a été envoyée avec succès",
+    "text": "Nous vous répondrons dans les meilleurs délais."
   },
   "galerie": {
     "heroTitle": "Galerie",

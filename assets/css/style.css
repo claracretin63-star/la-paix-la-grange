@@ -1399,3 +1399,101 @@ body:not(.page-home) .page-content {
     transition-duration: 0.01ms;
   }
 }
+
+html:has(body.page-thanks) {
+  background-color: #f7f3ec;
+  background-image: linear-gradient(180deg, #faf6ef 0%, #f3ece3 100%);
+}
+
+body.page-thanks {
+  min-height: 100vh;
+  color: var(--marron-deep);
+  text-align: center;
+}
+
+.thanks {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 6.5rem 1.5rem 11vh;
+}
+
+.thanks-logo {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: min(86vw, 640px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  user-select: none;
+}
+
+.thanks-back {
+  position: absolute;
+  top: 1.4rem;
+  left: 1.25rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--marron-deep);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.thanks-back svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.thanks-back:hover {
+  color: var(--marron);
+}
+
+.thanks-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 16em;
+}
+
+.thanks-copy h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 5vw, 3.15rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--marron-deep);
+  text-align: center;
+}
+
+.thanks-copy p {
+  margin: 0.9rem 0 0;
+  color: var(--marron);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .thanks {
+    padding-bottom: 9vh;
+  }
+
+  .thanks-logo {
+    top: 36%;
+    width: min(112vw, 480px);
+  }
+
+  .thanks-back {
+    top: 1rem;
+    left: 1rem;
+  }
+}

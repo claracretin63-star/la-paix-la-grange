@@ -3,7 +3,7 @@
  * (chaque clé : chaîne ou objet dont les feuilles sont des chaînes).
  */
 (function () {
-  const CACHE_BUST = '20261125c';
+  const CACHE_BUST = '20261205b';
 
   function resolvePath(obj, path) {
     return path.split('.').reduce(function (o, k) {

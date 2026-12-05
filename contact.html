@@ -74,7 +74,7 @@
         <form class="contact-form" action="https://formsubmit.co/restaurantgp2026@gmail.com" method="POST">
           <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_next" value="https://www.lapaix-lagrange.ch/contact.html?envoye=1">
+          <input type="hidden" name="_next" value="https://www.lapaix-lagrange.ch/merci.html">
           <input type="hidden" name="_subject" data-i18n-value="contact.formSubject" value="Message depuis le site La Paix La Grange">
           <input type="text" name="_honey" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-row">
@@ -136,7 +136,6 @@
       var status = document.getElementById("formStatus");
       var submitBtn = form.querySelector('[type="submit"]');
       var dateInput = document.getElementById("dateReservation");
-      var SUCCESS = "Votre demande a bien été envoyée. Nous vous répondrons dans les meilleurs délais.";
       var ERROR = "L’envoi n’a pas abouti. Merci de réessayer, ou appelez-nous au +41 (0)27 283 13 79.";
       var SENDING = "Envoi…";
 
@@ -159,19 +158,13 @@
 
       setDateMin();
 
-      if (new URLSearchParams(window.location.search).get("envoye") === "1") {
-        showStatus("success", SUCCESS);
-      }
-
       form.addEventListener("submit", function (event) {
         if (!form.checkValidity()) return;
 
         var honey = form.querySelector('[name="_honey"]');
         if (honey && honey.value) {
           event.preventDefault();
-          form.reset();
-          setDateMin();
-          showStatus("success", SUCCESS);
+          window.location.href = "merci.html";
           return;
         }
 
@@ -204,14 +197,10 @@
             if (!result.ok || !success) {
               throw new Error("envoi");
             }
-            form.reset();
-            setDateMin();
-            showStatus("success", SUCCESS);
+            window.location.href = "merci.html";
           })
           .catch(function () {
             showStatus("error", ERROR);
-          })
-          .then(function () {
             submitBtn.disabled = false;
             submitBtn.textContent = label;
           });
