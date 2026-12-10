@@ -130,14 +130,8 @@
   <script defer src="assets/js/i18n.js?v=20261125c"></script>
   <script>
     (function () {
-      var form = document.querySelector(".contact-form");
-      if (!form) return;
-
-      var status = document.getElementById("formStatus");
-      var submitBtn = form.querySelector('[type="submit"]');
       var dateInput = document.getElementById("dateReservation");
-      var ERROR = "L’envoi n’a pas abouti. Merci de réessayer, ou appelez-nous au +41 (0)27 283 13 79.";
-      var SENDING = "Envoi…";
+      if (!dateInput) return;
 
       function todayIso() {
         var now = new Date();
@@ -146,65 +140,7 @@
         return now.getFullYear() + "-" + month + "-" + day;
       }
 
-      function setDateMin() {
-        if (dateInput) dateInput.min = todayIso();
-      }
-
-      function showStatus(kind, text) {
-        status.hidden = false;
-        status.className = "form-status is-" + kind;
-        status.textContent = text;
-      }
-
-      setDateMin();
-
-      form.addEventListener("submit", function (event) {
-        if (!form.checkValidity()) return;
-
-        var honey = form.querySelector('[name="_honey"]');
-        if (honey && honey.value) {
-          event.preventDefault();
-          window.location.href = "merci.html";
-          return;
-        }
-
-        event.preventDefault();
-        var data = {};
-        new FormData(form).forEach(function (value, key) {
-          if (key === "_honey" || key === "_next") return;
-          data[key] = value;
-        });
-
-        var label = submitBtn.textContent;
-        submitBtn.disabled = true;
-        submitBtn.textContent = SENDING;
-
-        fetch("https://formsubmit.co/ajax/restaurantgp2026@gmail.com", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json"
-          },
-          body: JSON.stringify(data)
-        })
-          .then(function (response) {
-            return response.json().then(function (body) {
-              return { ok: response.ok, body: body };
-            });
-          })
-          .then(function (result) {
-            var success = result.body && (result.body.success === true || result.body.success === "true");
-            if (!result.ok || !success) {
-              throw new Error("envoi");
-            }
-            window.location.href = "merci.html";
-          })
-          .catch(function () {
-            showStatus("error", ERROR);
-            submitBtn.disabled = false;
-            submitBtn.textContent = label;
-          });
-      });
+      dateInput.min = todayIso();
     })();
   </script>
 </body>
