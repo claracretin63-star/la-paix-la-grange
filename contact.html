@@ -100,7 +100,8 @@
           </div>
           <div class="form-row">
             <label for="dateReservation" data-i18n="contact.labelDate">Date de réservation</label>
-            <input type="date" id="dateReservation" name="dateReservation" required>
+            <input type="date" id="dateReservation" name="dateReservation" aria-describedby="dateReservationClosed" required>
+            <p class="form-hint" id="dateReservationClosed" data-i18n="contact.hintClosed">Fermeture du 20 au 26 décembre — aucune réservation possible sur cette période.</p>
           </div>
           <div class="form-row">
             <label for="heureReservation" data-i18n="contact.labelTime">Heure de réservation</label>
@@ -127,11 +128,14 @@
     </div>
   </footer>
 
-  <script defer src="assets/js/i18n.js?v=20261125c"></script>
+  <script defer src="assets/js/i18n.js?v=20261213a"></script>
   <script>
     (function () {
+      var BLOCK_START = "2026-12-20";
+      var BLOCK_END = "2026-12-26";
+      var MESSAGE = "Aucune réservation n’est possible du 20 au 26 décembre.";
       var dateInput = document.getElementById("dateReservation");
-      if (!dateInput) return;
+      if (!dateInput || !dateInput.form) return;
 
       function todayIso() {
         var now = new Date();
@@ -140,7 +144,30 @@
         return now.getFullYear() + "-" + month + "-" + day;
       }
 
+      function isBlocked(value) {
+        return value >= BLOCK_START && value <= BLOCK_END;
+      }
+
+      function validate() {
+        if (isBlocked(dateInput.value)) {
+          dateInput.setCustomValidity(MESSAGE);
+          dateInput.classList.add("is-invalid");
+          return false;
+        }
+        dateInput.setCustomValidity("");
+        dateInput.classList.remove("is-invalid");
+        return true;
+      }
+
       dateInput.min = todayIso();
+      dateInput.addEventListener("input", validate);
+      dateInput.addEventListener("change", validate);
+      dateInput.form.addEventListener("submit", function (event) {
+        if (!validate()) {
+          event.preventDefault();
+          dateInput.reportValidity();
+        }
+      });
     })();
   </script>
 </body>
