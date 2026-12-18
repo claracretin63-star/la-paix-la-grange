@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
   <title data-i18n="meta.carte">La Paix La Grange – Carte</title>
-  <link rel="stylesheet" href="assets/css/style.css?v=20260916b">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261218a">
 </head>
 <body>
   <header class="site-header">
@@ -44,19 +44,62 @@
           Menu du jour proposé du mercredi au vendredi.<br>
           Suggestion du moment renouvelée au gré des produits et de l’envie du chef.
         </p>
+        <p class="sylvestre-hero"><a href="#saint-sylvestre" data-i18n="carte.hero.sylvestre">Menu de la Saint-Sylvestre · jeudi 31 décembre · 89 CHF</a></p>
       </div>
     </section>
 
     <section class="container page-content">
       <nav class="menu-tabs" data-i18n-aria="aria.menuNav" aria-label="Navigation de la carte">
-        <button class="menu-tab is-active" data-tab-target="entrees" type="button" data-i18n="carte.tabs.entrees">Entrées</button>
+        <button class="menu-tab is-active" data-tab-target="saint-sylvestre" type="button" data-i18n="carte.tabs.sylvestre">Saint-Sylvestre</button>
+        <button class="menu-tab" data-tab-target="entrees" type="button" data-i18n="carte.tabs.entrees">Entrées</button>
         <button class="menu-tab" data-tab-target="plats" type="button" data-i18n="carte.tabs.plats">Plats</button>
         <button class="menu-tab" data-tab-target="coin-montagnard" type="button" data-i18n="carte.tabs.coin">L’Esprit Montagnard</button>
         <button class="menu-tab" data-tab-target="desserts" type="button" data-i18n="carte.tabs.desserts">Desserts</button>
         <button class="menu-tab" data-tab-target="menu-enfant" type="button" data-i18n="carte.tabs.enfant">Menu enfant</button>
       </nav>
 
-      <div class="menu-panel is-active" data-tab-panel="entrees">
+      <div class="menu-panel is-active" id="saint-sylvestre" data-tab-panel="saint-sylvestre">
+        <div class="menu-section sylvestre">
+          <div class="sylvestre-copy">
+            <h2 data-i18n="carte.sylvestre.title">Menu de la Saint-Sylvestre</h2>
+            <p class="sylvestre-date" data-i18n="carte.sylvestre.date">Jeudi 31 décembre 2026</p>
+            <ol class="sylvestre-courses">
+              <li>
+                <span class="menu-item-name" data-i18n="carte.sylvestre.c1.name">Les Prémices Gourmandes</span>
+                <span class="menu-item-desc" data-i18n="carte.sylvestre.c1.desc">Amuse-bouche du Chef</span>
+              </li>
+              <li>
+                <span class="menu-item-name" data-i18n="carte.sylvestre.c2.name">Douceur Hivernale</span>
+                <span class="menu-item-desc" data-i18n="carte.sylvestre.c2.desc">Velouté de courge, délicatement parfumé à l’Amaretto</span>
+              </li>
+              <li>
+                <span class="menu-item-name" data-i18n="carte.sylvestre.c3.name">Saveurs de nos Forêts</span>
+                <span class="menu-item-desc" data-i18n="carte.sylvestre.c3.desc">Terrine forestière aux morilles et au Porto, chutney de fruits et toasts dorés</span>
+              </li>
+              <li>
+                <span class="menu-item-name" data-i18n="carte.sylvestre.c4.name">L’Interlude Givré</span>
+                <span class="menu-item-desc" data-i18n="carte.sylvestre.c4.desc">Trou normand, avec ou sans alcool</span>
+              </li>
+              <li>
+                <span class="menu-item-name" data-i18n="carte.sylvestre.c5.name">La Pièce Maîtresse</span>
+                <span class="menu-item-desc" data-i18n="carte.sylvestre.c5.desc">Filet de bœuf sur pierre ollaire, sauce onctueuse aux morilles, pommes Duchesse et légumes de saison</span>
+              </li>
+              <li>
+                <span class="menu-item-name" data-i18n="carte.sylvestre.c6.name">Une Escapade Exotique</span>
+                <span class="menu-item-desc" data-i18n="carte.sylvestre.c6.desc">Pavlova déstructurée, meringue croquante et crème légère à la vanille, mangue, ananas et coulis de fruits de la passion</span>
+              </li>
+            </ol>
+            <p class="sylvestre-price"><span data-i18n="carte.sylvestre.price">89 CHF</span> <span data-i18n="carte.sylvestre.per">par personne</span></p>
+            <p class="menu-note" data-i18n="carte.sylvestre.note">Une dernière parenthèse gourmande avant de célébrer la nouvelle année…</p>
+            <p class="sylvestre-book"><a class="btn primary" href="contact.html" data-i18n="carte.sylvestre.book">Réserver</a></p>
+          </div>
+          <figure class="sylvestre-card">
+            <img src="assets/img/menu-saint-sylvestre.jpg" width="724" height="1024" alt="Menu de la Saint-Sylvestre, jeudi 31 décembre 2026, 89 CHF par personne" data-i18n-alt="carte.sylvestre.imgAlt">
+          </figure>
+        </div>
+      </div>
+
+      <div class="menu-panel" data-tab-panel="entrees">
         <div class="menu-section">
           <h2 data-i18n="carte.h.entrees">Entrées</h2>
           <ul>
@@ -204,7 +247,7 @@
     </div>
   </footer>
 
-  <script defer src="assets/js/i18n.js?v=20261125c"></script>
+  <script defer src="assets/js/i18n.js?v=20261218a"></script>
   <script>
     (function () {
       const menuTabs = document.querySelectorAll('.menu-tab');

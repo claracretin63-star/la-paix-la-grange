@@ -2,14 +2,16 @@
   "carte": {
     "hero": {
       "title": "La carte d’hiver",
-      "intro": "Une cuisine de saison, inspirée des produits locaux et des arrivages du marché.<br>Menu du jour proposé du mercredi au vendredi.<br>Suggestion du moment renouvelée au gré des produits et de l’envie du chef."
+      "intro": "Une cuisine de saison, inspirée des produits locaux et des arrivages du marché.<br>Menu du jour proposé du mercredi au vendredi.<br>Suggestion du moment renouvelée au gré des produits et de l’envie du chef.",
+      "sylvestre": "Menu de la Saint-Sylvestre · jeudi 31 décembre · 89 CHF"
     },
     "tabs": {
       "entrees": "Entrées",
       "plats": "Plats",
       "coin": "L’Esprit Montagnard",
       "desserts": "Desserts",
-      "enfant": "Menu enfant"
+      "enfant": "Menu enfant",
+      "sylvestre": "Saint-Sylvestre"
     },
     "h": {
       "entrees": "Entrées",
@@ -145,6 +147,21 @@
         "name": "Formule – 15.– CHF",
         "desc": "<div class=\"menu-enfant-part\"><p class=\"menu-enfant-part-title\">Plat au choix</p><ul class=\"menu-enfant-options\"><li>Macaronis du mini berger</li><li>Nuggets, frites & légumes</li></ul></div><div class=\"menu-enfant-part\"><p class=\"menu-enfant-part-title\">Dessert</p><p class=\"menu-enfant-part-text\">1 boule de glace au choix</p></div>"
       }
+    },
+    "sylvestre": {
+      "title": "Menu de la Saint-Sylvestre",
+      "date": "Jeudi 31 décembre 2026",
+      "c1": { "name": "Les Prémices Gourmandes", "desc": "Amuse-bouche du Chef" },
+      "c2": { "name": "Douceur Hivernale", "desc": "Velouté de courge, délicatement parfumé à l’Amaretto" },
+      "c3": { "name": "Saveurs de nos Forêts", "desc": "Terrine forestière aux morilles et au Porto, chutney de fruits et toasts dorés" },
+      "c4": { "name": "L’Interlude Givré", "desc": "Trou normand, avec ou sans alcool" },
+      "c5": { "name": "La Pièce Maîtresse", "desc": "Filet de bœuf sur pierre ollaire, sauce onctueuse aux morilles, pommes Duchesse et légumes de saison" },
+      "c6": { "name": "Une Escapade Exotique", "desc": "Pavlova déstructurée, meringue croquante et crème légère à la vanille, mangue, ananas et coulis de fruits de la passion" },
+      "price": "89 CHF",
+      "per": "par personne",
+      "note": "Une dernière parenthèse gourmande avant de célébrer la nouvelle année…",
+      "book": "Réserver",
+      "imgAlt": "Menu de la Saint-Sylvestre, jeudi 31 décembre 2026, 89 CHF par personne"
     }
   }
 }
