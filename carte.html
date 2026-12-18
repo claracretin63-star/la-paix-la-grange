@@ -252,15 +252,54 @@
     (function () {
       const menuTabs = document.querySelectorAll('.menu-tab');
       const menuPanels = document.querySelectorAll('.menu-panel');
+      let fromTabClick = false;
+
+      function tabFor(target) {
+        return Array.prototype.find.call(menuTabs, function (tab) {
+          return tab.getAttribute('data-tab-target') === target;
+        });
+      }
+
+      function panelFor(target) {
+        return Array.prototype.find.call(menuPanels, function (panel) {
+          return panel.getAttribute('data-tab-panel') === target;
+        });
+      }
+
+      function activateTab(target) {
+        const tab = tabFor(target);
+        const targetPanel = panelFor(target);
+        if (!tab || !targetPanel) return false;
+        menuTabs.forEach((item) => item.classList.remove('is-active'));
+        menuPanels.forEach((panel) => panel.classList.remove('is-active'));
+        tab.classList.add('is-active');
+        targetPanel.classList.add('is-active');
+        return true;
+      }
+
       menuTabs.forEach((tab) => {
         tab.addEventListener('click', () => {
           const target = tab.getAttribute('data-tab-target');
-          menuTabs.forEach((item) => item.classList.remove('is-active'));
-          menuPanels.forEach((panel) => panel.classList.remove('is-active'));
-          tab.classList.add('is-active');
-          const targetPanel = document.querySelector('[data-tab-panel="' + target + '"]');
-          if (targetPanel) targetPanel.classList.add('is-active');
+          if (!activateTab(target)) return;
+          if (location.hash === '#' + target) return;
+          fromTabClick = true;
+          location.hash = target;
         });
+      });
+
+      function openFromHash(scroll) {
+        const target = (location.hash || '').replace(/^#/, '');
+        if (!activateTab(target)) return;
+        if (!scroll) return;
+        const panel = panelFor(target);
+        if (panel) panel.scrollIntoView({ block: 'start' });
+      }
+
+      openFromHash(true);
+      window.addEventListener('hashchange', function () {
+        const scroll = !fromTabClick;
+        fromTabClick = false;
+        openFromHash(scroll);
       });
     })();
   </script>
